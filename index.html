@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip Mong Concrete · Batching plants</title>
+
+<style>
+:root{--or:#E8531D;--ink:#1E1F22;--muted:#6E6A66;--bg:#F4F3F0;--line:#D0D0CE}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:auto 1fr;height:100vh;gap:0 26px;padding:26px 36px 30px}
+header{grid-column:1/3;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.brand{font-weight:800;font-size:14px;letter-spacing:.5px}
+h1{margin:10px 0 0;font-weight:400;font-size:42px;letter-spacing:-.5px;text-transform:uppercase;border-left:6px solid var(--or);padding-left:18px;line-height:1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:0;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;padding:15px 20px;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transition:background .25s,color .25s}
+.tab b{margin-left:8px;color:var(--or)}
+.tab:hover{background:#ECEAE6}.tab.on{background:var(--ink);color:#fff}.tab.on b{color:#FFB596}
+#map{min-height:0;background:#EDEBE7;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
+.maplibregl-ctrl-group button{width:40px;height:40px}
+/* logo pin */
+.mk{position:relative;width:0;height:0}
+.mk .pin{position:absolute;left:-26px;top:-66px;width:52px;height:52px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  background:var(--or);box-shadow:0 6px 14px rgba(0,0,0,.28);border:3px solid #fff;transition:transform .25s,background .25s;cursor:pointer}
+.mk .pin i{position:absolute;inset:4px;border-radius:50%;background:#fff url(data:image/png;base64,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) center/86% no-repeat;transform:rotate(45deg)}
+.mk .shadow{position:absolute;left:-12px;top:-5px;width:24px;height:8px;border-radius:50%;background:rgba(0,0,0,.22);filter:blur(2px)}
+.mk .num{position:absolute;left:12px;top:-80px;min-width:28px;height:26px;padding:0 7px;border-radius:13px;background:var(--ink);color:#fff;
+  font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;white-space:nowrap}
+.mk .lbl{position:absolute;left:32px;top:-50px;white-space:nowrap;font-weight:800;font-size:14px;color:var(--ink);
+  background:rgba(255,255,255,.95);padding:5px 9px;box-shadow:0 2px 6px rgba(0,0,0,.14);transition:opacity .2s}
+.mk.left .lbl{left:auto;right:32px}
+#map.far .mk .lbl,#map.far .mk .num{opacity:0}
+.mk.drop{animation:drop .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+.mk:hover .pin{transform:rotate(-45deg) scale(1.12)}
+.mk.sel .pin{background:var(--ink);transform:rotate(-45deg) scale(1.2)}
+.mk.sel .num{background:var(--or)}
+.mk.dim{opacity:.35}
+.mk .ring{position:absolute;left:-26px;top:-66px;width:52px;height:52px;border-radius:50%;border:3px solid var(--or);opacity:0;pointer-events:none}
+.mk.sel .ring{animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+aside{min-height:0;display:flex;flex-direction:column;gap:14px;overflow:auto;padding-bottom:4px}
+.card{background:var(--or);color:#fff;padding:26px 28px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,0 100%);
+  animation:slide .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.k{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.big{font-size:100px;line-height:1;margin:16px 0 6px}
+.area{font-size:38px;line-height:1.05;margin:16px 0 8px}
+.sub{font-size:16px;opacity:.92}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;padding:18px 20px}.stat .v{font-size:32px}.stat .l{font-size:13px;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;animation:slide .45s .05s cubic-bezier(.2,.8,.2,1) both}
+td{padding:13px 0;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
+td:first-child{color:var(--muted);width:42%}td:last-child{text-align:right;font-weight:700}
+.list{display:flex;flex-direction:column;background:#fff}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid #EEE;cursor:pointer;transition:background .2s}
+.row:first-child{border-top:0}.row:hover{background:#FBEDE6}
+.row .b{min-width:54px;height:32px;padding:0 8px;border-radius:16px;background:var(--or);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.row .t{flex:1;font-weight:700;font-size:15px}.row .o{font-size:14px;color:var(--muted)}
+.btn{border:0;background:var(--ink);color:#fff;font-family:inherit;font-weight:700;font-size:16px;padding:19px;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.btn:hover{background:var(--or)}
+.gm{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--ink);background:#fff;padding:14px;text-decoration:none}
+.gm:hover{background:#FBEDE6}
+.site{font-size:14px;font-weight:700;padding:12px 16px;background:#fff;color:var(--muted)}.site.ok{color:#1F7A3D}
+em.ok{font-style:normal;font-size:12px;color:#1F7A3D;margin-left:6px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5}
+@media (max-width:1000px){.app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto;height:auto;padding:18px}
+  header{grid-column:1;flex-direction:column;align-items:flex-start}h1{font-size:30px}}
+
+.find{background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:10px;animation:slide .45s cubic-bezier(.2,.8,.2,1) both}
+.find .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.find .h{font-size:20px;font-weight:700}
+.find .bar{position:relative}
+.find input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:13px 14px;border:2px solid var(--line);outline:0;background:#FAFAF9}
+.find input:focus{border-color:var(--or);background:#fff}
+.find .sug{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.16);display:none}
+.find .sug div{padding:11px 14px;font-size:14px;cursor:pointer;border-top:1px solid #EEE}.find .sug div:hover{background:#FFF3EE}
+.find .sug small{display:block;color:var(--muted);font-size:12px}
+.find .acts{display:flex;gap:8px}
+.find .acts button{flex:1;font:inherit;font-weight:700;font-size:14px;padding:12px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.find .acts button.on{background:var(--ink);color:#fff}
+.find .msg{font-size:13px;color:var(--muted);min-height:0}.find .msg.err{color:#B3261E}
+.res .top{background:var(--ink);color:#fff;padding:22px 24px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+.res .top .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFB59A}
+.res .top .n{font-size:26px;font-weight:700;margin:6px 0 2px}.res .top .s{font-size:14px;opacity:.8}
+.res .eta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res .eta div{background:rgba(255,255,255,.1);padding:12px 14px}.res .eta b{display:block;font-size:28px}.res .eta span{font-size:12px;opacity:.8}
+.res .row .o b{color:var(--ink)}
+.res .call{display:block;text-align:center;font-weight:800;font-size:16px;color:#fff;background:var(--or);padding:16px;text-decoration:none}
+.res .call small{display:block;font-weight:600;font-size:13px;opacity:.9}
+.sitepin{position:relative;width:0;height:0}
+.sitepin b{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#1A73E8;border:4px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.22),0 3px 8px rgba(0,0,0,.3)}
+.sitepin span{position:absolute;left:20px;top:-14px;white-space:nowrap;font-weight:800;font-size:13px;background:#1A73E8;color:#fff;padding:5px 9px}
+#map.picking{cursor:crosshair}
+.rb{position:relative;width:0;height:0}
+.rb div{position:absolute;transform:translate(-50%,-125%);white-space:nowrap;background:#fff;color:var(--ink);font-weight:800;font-size:14px;
+  padding:7px 11px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.rb div small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+.rb div:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+.rb.alt div{background:#F1F3F4;color:#5F6368;font-size:13px}
+.res .top .det{margin-top:14px;display:inline-block;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer}
+</style></head>
+<body><div class="app">
+<header><div><div class="brand">CHIP MONG INDUSTRIES · READY-MIX CONCRETE</div><h1>Where our plants are</h1></div>
+<div class="tabs" id="tabs"></div></header>
+<div id="map"></div>
+<aside id="side"></aside>
+</div>
+<script>
+const DATA = {"pp": {"name": "Phnom Penh & Kandal", "sites": [{"no": "Plant 10", "area": "Prek Pnov", "city": "Phnom Penh", "plus": "7P36MV89+5J", "out": "100 m³/hr", "mixer": "2 m³ twin-shaft", "silos": "3 × 100 t", "water": "60,000 L", "agg": "1,500 t", "util": "Main water, main power, workshop", "label": "10", "lat": 11.665438, "lon": 104.869063, "count": 1, "total": 100}, {"no": "Plants 2 & 4", "area": "Khmuonh, Sen Sok", "city": "Hanoi Friendship Blvd (1019), Phnom Penh", "plus": "7P36JV98+FGH", "out": "150 m³/hr each (300 together)", "mixer": "3 m³ twin-shaft", "silos": "3 × 100 t each", "water": "60,000 L each", "agg": "1,500 t each", "util": "Main water", "label": "2·4", "lat": 11.618688, "lon": 104.866359, "count": 2, "total": 300}, {"no": "Plant 3", "area": "Chroy Changva", "city": "Phnom Penh", "plus": "7P36PX83+537", "out": "100 m³/hr", "mixer": "2 m³ twin-shaft", "silos": "3 × 100 t", "water": "30,000 L", "agg": "1,000 t", "util": "Main water", "label": "3", "lat": 11.715413, "lon": 104.952672, "count": 1, "total": 100}, {"no": "Plant 1", "area": "Location to be confirmed", "city": "Not Stung Mean Chey: site to be confirmed", "out": "100 m³/hr", "mixer": "2 m³ twin-shaft", "silos": "3 × 100 t", "water": "60,000 L", "agg": "1,500 t", "util": "Main water, main power, workshop", "label": "1", "lat": null, "lon": null, "count": 1, "total": 100}, {"no": "Plants 5 & 6", "area": "Boeung Snor", "city": "NR1, Phnom Penh", "plus": "7P36GXQ6+93F", "out": "100 m³/hr each (200 together)", "mixer": "2 m³ twin-shaft", "silos": "3 × 100 t each", "water": "60,000 L each", "agg": "1,500 t each", "util": "Main water", "label": "5·6", "lat": 11.538437, "lon": 104.960172, "count": 2, "total": 200}, {"no": "Plants 7 & 8", "area": "Kantouk", "city": "Phnom Penh", "plus": "7P36GQ2X+26R", "out": "100 m³/hr each (200 together)", "mixer": "2 m³ twin-shaft", "silos": "3 × 100 t each", "water": "30,000 L each", "agg": "1,000 t each", "util": "Main water", "label": "7·8", "lat": 11.500113, "lon": 104.798016, "count": 2, "total": 200}, {"no": "Plants 11 & 12", "area": "Dangkor", "city": "Phnom Penh", "plus": "11.48481, 104.89476", "out": "100 m³/hr each (200 together)", "mixer": "2 m³ twin-shaft", "silos": "3 × 100 t", "water": "30,000 L", "agg": "1,000 t", "util": "Main water", "label": "11·12", "lat": 11.484814, "lon": 104.894761, "count": 2, "total": 200}, {"no": "Plant 9", "area": "Kandal Province", "city": "Svay Rolum, Kandal", "plus": "7P36CXR9+6H3", "out": "100 m³/hr", "mixer": "2 m³ twin-shaft", "silos": "3 × 100 t", "water": "30,000 L", "agg": "1,000 t", "util": "Main water", "label": "9", "lat": 11.440513, "lon": 104.968922, "count": 1, "total": 100}]}, "shv": {"name": "Sihanoukville", "sites": [{"no": "Plants 13, 14 & 15", "area": "Sihanoukville", "city": "3 plants on one site", "out": "100 m³/hr each (300 together)", "mixer": "2 m³ twin-shaft", "silos": "3 × 100 t each", "water": "30,000 L each", "agg": "1,000 t each", "util": "Main water", "label": "13·14·15", "lat": 10.645, "lon": 103.545, "count": 3, "total": 300}]}};
+const $ = s => document.querySelector(s), fmt = n => n.toLocaleString('en-US');
+const REG = {pp: DATA.pp, shv: DATA.shv, all: {name: 'All 15 plants', sites: [...DATA.pp.sites, ...DATA.shv.sites]}};
+const SIDE = {'10': 'left', '2·4': 'left', '7·8': 'left', '1': 'left'};
+const AREA = s => s.label === '13·14·15' ? 'Sihanoukville' : s.area;
+let region = 'pp', markers = [], sel = null;
+
+let map, HtmlPin;
+
+const plants = sites => sites.reduce((a, s) => a + s.count, 0);
+const total = sites => sites.reduce((a, s) => a + s.total, 0);
+
+function tabs() {
+  $('#tabs').innerHTML = ['pp', 'shv', 'all'].map(k =>
+    `<button class="tab ${k === region ? 'on' : ''}" data-k="${k}">${REG[k].name}<b>${plants(REG[k].sites)}</b></button>`).join('');
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => show(b.dataset.k));
+}
+
+function node(s, i) {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<div class="mk drop ${SIDE[s.label] || ''}" style="animation-delay:${.1 + i * .07}s"><div class="shadow"></div>
+     <div class="ring"></div><div class="pin"><i></i></div><span class="num">${s.label}</span><span class="lbl">${AREA(s)}${s.plus ? ' ✓' : ''}</span></div>`;
+  wrap.title = AREA(s);
+  wrap.addEventListener('click', e => { e.stopPropagation(); select(i); });
+  return wrap;
+}
+
+function drawMarkers() {
+  markers.forEach(m => m && m.setMap(null));
+  markers = REG[region].sites.map((s, i) => s.lat == null ? null : new HtmlPin(new google.maps.LatLng(s.lat, s.lon), node(s, i)));
+}
+
+const el = i => markers[i] && markers[i].getElement && markers[i].getElement() && markers[i].getElement().querySelector('.mk');
+function mark(i, cls) {
+  markers.forEach((_, j) => { const e = el(j); if (!e) return; e.classList.remove('drop');
+    e.classList.toggle('sel', cls === 'sel' && j === i); e.classList.toggle('dim', cls === 'dim' && i !== null && j !== i); });
+}
+
+function fit(animate = true) {
+  const b = new google.maps.LatLngBounds();
+  const pts = REG[region].sites.filter(s => s.lat != null);
+  pts.forEach(s => b.extend({lat: s.lat, lng: s.lon}));
+  if (pts.length === 1) { map.panTo(b.getCenter()); map.setZoom(13); return; }
+  map.fitBounds(b, {top: 130, bottom: 70, left: 150, right: 150});
+}
+
+function overview() {
+  mark(null);
+  const r = REG[region], other = {pp: 'shv', shv: 'pp', all: 'pp'}[region];
+  $('#side').innerHTML = `
+    <div class="card"><div class="k">${r.name}</div><div class="big" id="cnt">0</div>
+      <div class="sub">batching plants on ${r.sites.length} site${r.sites.length > 1 ? 's' : ''}${region === 'all' ? '' : ' · 15 in total'}</div></div>
+    <div class="stats"><div class="stat"><div class="v">${fmt(total(r.sites))}</div><div class="l">m³/hr combined output</div></div>
+      <div class="stat"><div class="v">${plants(r.sites) * 3}</div><div class="l">100-ton cement silos</div></div></div>
+    <div class="list">${r.sites.map((s, i) => `<div class="row" data-i="${i}"><span class="b">${s.label}</span>
+      <span class="t">${AREA(s)}${s.plus ? ' <em class="ok">✓ exact</em>' : ''}</span><span class="o">${fmt(s.total)} m³/hr</span></div>`).join('')}</div>
+    <button class="btn" id="swap">${REG[other].name} →</button>
+    <div class="note">Pins with ✓ are exact sites; the others show the district. Output and equipment from the company profile plant table.</div>`;
+  document.querySelectorAll('.row').forEach(row => {
+    row.onclick = () => select(+row.dataset.i);
+    row.onmouseenter = () => mark(+row.dataset.i, 'dim'); row.onmouseleave = () => mark(null);
+  });
+  $('#swap').onclick = () => show(other);
+  const node = $('#cnt'), n = plants(r.sites), t0 = performance.now();
+  const f = now => { const t = Math.min((now - t0) / 700, 1); node.textContent = Math.round(n * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+
+function select(i) {
+  const s = REG[region].sites[i];
+  sel = i; mark(i, 'sel');
+  if (s.lat != null) { map.panTo({lat: s.lat, lng: s.lon}); setTimeout(() => map.setZoom(15), 450); } else fit();
+  const rows = [['Output', s.out], ['Mixer', s.mixer], ['Cement silos', s.silos], ['Water storage', s.water],
+                ['Aggregate stock', s.agg], ['On site', s.util]];
+  $('#side').innerHTML = `
+    <div class="card"><div class="k">${s.no}</div><div class="area">${AREA(s)}</div><div class="sub">${s.city}</div></div>
+    <table>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+    <div class="stats"><div class="stat"><div class="v">${fmt(s.total)}</div><div class="l">m³/hr at this site</div></div>
+      <div class="stat"><div class="v">${s.count}</div><div class="l">plant${s.count > 1 ? 's' : ''} at this site</div></div></div>
+    <div class="site ${s.plus ? 'ok' : ''}">${s.plus ? `✓ Exact site · ${/^[0-9.]+, /.test(s.plus) ? '' : 'plus code '}${s.plus}` : s.lat == null ? 'Site to be confirmed: no pin yet' : 'Approximate: pin shows the district'}</div>
+    ${s.lat == null ? '' : `<a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.plus ? encodeURIComponent(s.plus) : s.lat + ',' + s.lon}">${s.plus ? 'Open this site' : 'Open this area'} in Google Maps ↗</a>`}
+    <button class="btn" id="back">←  All plants</button>`;
+  $('#back').onclick = home;
+}
+
+function home() { sel = null; fit(); overview(); }
+function show(k, animate = true) { region = k; tabs(); drawMarkers(); fit(animate); overview(); }
+
+window.initMap = () => {
+  map = new google.maps.Map($('#map'), {center: {lat: 11.56, lng: 104.89}, zoom: 11, mapTypeControl: false,
+    streetViewControl: false, fullscreenControl: true, clickableIcons: false, gestureHandling: 'greedy',
+    styles: [{featureType: 'poi', elementType: 'labels', stylers: [{visibility: 'off'}]},
+             {featureType: 'poi.business', stylers: [{visibility: 'off'}]},
+             {featureType: 'transit', elementType: 'labels.icon', stylers: [{visibility: 'off'}]}]});
+  HtmlPin = class extends google.maps.OverlayView {
+    constructor(pos, el) { super(); this.pos = pos; this.el = el; this.setMap(map); }
+    onAdd() { this.el.style.position = 'absolute'; google.maps.OverlayView.preventMapHitsAndGesturesFrom(this.el);
+      this.getPanes().overlayMouseTarget.appendChild(this.el); }
+    draw() { const p = this.getProjection().fromLatLngToDivPixel(this.pos);
+      this.el.style.left = p.x + 'px'; this.el.style.top = p.y + 'px'; }
+    onRemove() { this.el.remove(); }
+    getElement() { return this.el; }
+  };
+  map.addListener('click', e => picking ? pickAt(e.latLng) : home());
+  map.addListener('zoom_changed', () => {
+    const z = map.getZoom(); $('#map').classList.toggle('far', z < 10.3);
+    if (sel === null && region !== 'all' && z > 13) map.setZoom(13);
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') home(); });
+  show({'#sihanoukville': 'shv', '#all': 'all'}[location.hash] || 'pp', false);
+};
+</script>
+
+<script>
+const ROAD_FACTOR = 1.35, TRUCK_KMH = 25, HOTLINE = '085 / 069 / 066 990 222';
+let site = null, siteMk = null, siteLine = null, routeObjs = [], routeTok = 0, picking = false, lastRes = null, sugTimer = null, session = null;
+const ALL = [...DATA.pp.sites.map(s => ({...s, reg: 'pp'})), ...DATA.shv.sites.map(s => ({...s, reg: 'shv'}))].filter(s => s.lat != null);
+const km = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng);
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+
+// ---- plus codes (Open Location Code), full or short ("GQ2X+26R Phnom Penh")
+const OLC = '23456789CFGHJMPQRVWX';
+function olcDecode(c) {
+  c = c.replace('+', '').toUpperCase(); let lat = 0, lng = 0, r = 20;
+  for (let i = 0; i < 10; i += 2) { lat += OLC.indexOf(c[i]) * r; lng += OLC.indexOf(c[i + 1]) * r; if (i < 8) r /= 20; }
+  let la = r, lo = r; for (const ch of c.slice(10)) { const d = OLC.indexOf(ch); la /= 5; lo /= 4; lat += Math.floor(d / 4) * la; lng += (d % 4) * lo; }
+  return {lat: lat - 90 + la / 2, lng: lng - 180 + lo / 2};
+}
+function olcEncode(lat, lng) { lat += 90; lng += 180; let o = '', r = 20;
+  for (let i = 0; i < 5; i++) { o += OLC[Math.floor(lat / r)] + OLC[Math.floor(lng / r)]; lat %= r; lng %= r; r /= 20; } return o; }
+function parseInput(q) {
+  const ll = q.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{2,3}\.\d+)/);
+  if (ll) return {lat: +ll[1], lng: +ll[2], name: `${(+ll[1]).toFixed(5)}, ${(+ll[2]).toFixed(5)}`};
+  const pc = q.toUpperCase().match(/\b([23456789CFGHJMPQRVWX]{2,8}\+[23456789CFGHJMPQRVWX]{0,3})/);
+  if (!pc) return null;
+  let code = pc[1], pre = code.indexOf('+');
+  if (pre < 8) { const ref = map.getCenter(); code = olcEncode(ref.lat(), ref.lng()).slice(0, 8 - pre) + code;
+    const p = olcDecode(code), res = Math.pow(20, 2 - (8 - pre) / 2);
+    if (p.lat - ref.lat() > res / 2) p.lat -= res; else if (ref.lat() - p.lat > res / 2) p.lat += res;
+    if (p.lng - ref.lng() > res / 2) p.lng -= res; else if (ref.lng() - p.lng > res / 2) p.lng += res;
+    return {...p, name: 'Plus code ' + pc[1]}; }
+  return {...olcDecode(code), name: 'Plus code ' + pc[1]};
+}
+
+// ---- finder box (top of the overview)
+const _overview = overview;
+overview = function () {
+  _overview();
+  const box = document.createElement('div'); box.className = 'find';
+  box.innerHTML = `<div class="k">Your construction site</div><div class="h">Find the nearest plant</div>
+    <div class="bar"><input id="q" autocomplete="off" placeholder="Search a place, paste a plus code or lat, lng"><div class="sug" id="sug"></div></div>
+    <div class="acts"><button id="gps">◎  Use my location</button><button id="pick" class="${picking ? 'on' : ''}">✚  Pick on map</button></div>
+    <div class="msg" id="msg">${lastRes ? '<a href="#" id="again">↺ Back to the results for your site</a>' : ''}</div>`;
+  $('#side').prepend(box);
+  $('#gps').onclick = useGps; $('#pick').onclick = togglePick;
+  const q = $('#q'); q.oninput = () => { clearTimeout(sugTimer); sugTimer = setTimeout(() => suggest(q.value), 250); };
+  q.onkeydown = e => { if (e.key === 'Enter') { const p = parseInput(q.value); if (p) setSite(p); else { const f = $('#sug div'); f ? f.click() : say('No match. Try a place name, a plus code or lat, lng.', true); } } };
+  if (lastRes) $('#again').onclick = e => { e.preventDefault(); showResults(lastRes); };
+};
+const say = (t, err) => { const m = $('#msg'); if (m) { m.textContent = t; m.classList.toggle('err', !!err); } };
+
+function togglePick() { picking = !picking; $('#map').classList.toggle('picking', picking);
+  $('#pick').classList.toggle('on', picking); say(picking ? 'Click the construction site on the map.' : ''); }
+function pickAt(ll) { picking = false; $('#map').classList.remove('picking'); setSite({lat: ll.lat(), lng: ll.lng(), name: 'Pinned on the map'}); }
+
+function useGps() {
+  if (!navigator.geolocation) return say('This browser has no location service.', true);
+  say('Finding your location…');
+  navigator.geolocation.getCurrentPosition(p => setSite({lat: p.coords.latitude, lng: p.coords.longitude, name: 'Your current location',
+      acc: p.coords.accuracy}),
+    e => say(e.code === 1 ? 'Location permission was refused. Search or pick on the map instead.' : 'Could not get your location.', true),
+    {enableHighAccuracy: true, timeout: 12000});
+}
+
+async function suggest(text) {
+  const box = $('#sug'); if (!box) return;
+  if (text.trim().length < 3 || parseInput(text)) { box.style.display = 'none'; return; }
+  try {
+    const {AutocompleteSuggestion, AutocompleteSessionToken} = await google.maps.importLibrary('places');
+    session = session || new AutocompleteSessionToken();
+    const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions({input: text, includedRegionCodes: ['kh'],
+      locationBias: map.getCenter(), sessionToken: session, language: 'en'});
+    box.innerHTML = suggestions.slice(0, 5).map((s, i) => { const p = s.placePrediction;
+      return `<div data-i="${i}">${p.mainText ? p.mainText.text : p.text.text}<small>${p.secondaryText ? p.secondaryText.text : ''}</small></div>`; }).join('');
+    box.style.display = suggestions.length ? 'block' : 'none';
+    box.querySelectorAll('div').forEach(d => d.onclick = async () => {
+      box.style.display = 'none'; const pred = suggestions[+d.dataset.i].placePrediction, place = pred.toPlace();
+      await place.fetchFields({fields: ['location', 'displayName', 'formattedAddress']}); session = null;
+      $('#q').value = place.displayName || pred.text.text;
+      setSite({lat: place.location.lat(), lng: place.location.lng(), name: place.displayName || pred.text.text, addr: place.formattedAddress});
+    });
+  } catch (e) { console.warn('Places search unavailable:', e);
+    box.style.display = 'none'; say('Place search needs "Places API (New)" turned on for the key. Paste a plus code or lat, lng, or pick on the map.', true); }
+}
+
+// ---- rank plants by drive time
+async function driveTimes(o, cands) {
+  try {                                          // Routes API (new)
+    const {RouteMatrix} = await google.maps.importLibrary('routes');
+    const {matrix} = await RouteMatrix.computeRouteMatrix({origins: cands.map(s => ({lat: s.lat, lng: s.lon})), destinations: [o],
+      travelMode: 'DRIVING', fields: ['durationMillis', 'distanceMeters', 'condition']});
+    const out = matrix.rows.map(r => r.items[0]).map(it => it && it.durationMillis != null ? {min: it.durationMillis / 60000, km: it.distanceMeters / 1000} : null);
+    if (out.some(Boolean)) return {src: 'google', out};
+  } catch (e) { console.warn('Routes API unavailable:', e); }
+  try {                                          // legacy Distance Matrix
+    const r = await new google.maps.DistanceMatrixService().getDistanceMatrix({origins: cands.map(s => ({lat: s.lat, lng: s.lon})),
+      destinations: [o], travelMode: 'DRIVING'});
+    const out = r.rows.map(x => x.elements[0]).map(e => e.status === 'OK' ? {min: e.duration.value / 60, km: e.distance.value / 1000} : null);
+    if (out.some(Boolean)) return {src: 'google', out};
+  } catch (e) { console.warn('Distance Matrix unavailable:', e); }
+  return {src: 'estimate', out: cands.map(s => { const k = km(o, {lat: s.lat, lng: s.lon}) * ROAD_FACTOR; return {km: k, min: k / TRUCK_KMH * 60}; })};
+}
+
+async function setSite(p) {
+  site = p; say('Checking drive times…');
+  const o = {lat: p.lat, lng: p.lng};
+  const cands = ALL.map(s => ({...s, d: km(o, {lat: s.lat, lng: s.lon})})).sort((a, b) => a.d - b.d).slice(0, 4);
+  const {src, out} = await driveTimes(o, cands);
+  const ranked = cands.map((s, i) => ({...s, ...(out[i] || {km: s.d * ROAD_FACTOR, min: s.d * ROAD_FACTOR / TRUCK_KMH * 60})}))
+    .sort((a, b) => a.min - b.min);
+  lastRes = {site: p, ranked, src}; showResults(lastRes);
+}
+
+// ---- road route, plant -> site, drawn like Google Maps (blue main route, grey alternatives, time bubbles)
+function clearRoute() { routeObjs.forEach(o => o.setMap(null)); routeObjs = []; if (siteLine) { siteLine.setMap(null); siteLine = null; } }
+const toLL = p => ({lat: typeof p.lat === 'function' ? p.lat() : p.lat, lng: typeof p.lng === 'function' ? p.lng() : p.lng});
+async function getRoutes(from, to) {
+  try {                                            // Routes API (new)
+    const {Route} = await google.maps.importLibrary('routes');
+    const {routes} = await Route.computeRoutes({origin: from, destination: to, travelMode: 'DRIVING', computeAlternativeRoutes: true,
+      fields: ['path', 'durationMillis', 'distanceMeters']});
+    const out = (routes || []).map(r => ({path: (r.path || []).map(toLL), min: r.durationMillis / 60000, km: r.distanceMeters / 1000}))
+      .filter(r => r.path.length > 1);
+    if (out.length) return out;
+  } catch (e) { console.warn('Routes API (route) unavailable:', e); }
+  try {                                            // legacy Directions
+    const r = await new google.maps.DirectionsService().route({origin: from, destination: to, travelMode: 'DRIVING', provideRouteAlternatives: true});
+    const out = r.routes.map(x => ({path: x.overview_path.map(toLL), min: x.legs[0].duration.value / 60, km: x.legs[0].distance.value / 1000}));
+    if (out.length) return out;
+  } catch (e) { console.warn('Directions unavailable:', e); }
+  return null;
+}
+function bubble(pt, html, alt) { const el = document.createElement('div'); el.className = 'rb' + (alt ? ' alt' : ''); el.innerHTML = `<div>${html}</div>`;
+  const m = new HtmlPin(new google.maps.LatLng(pt.lat, pt.lng), el); routeObjs.push(m); }
+async function drawRoute(plant, o) {
+  const tok = ++routeTok; clearRoute();
+  const from = {lat: plant.lat, lng: plant.lon};
+  siteLine = new google.maps.Polyline({map, path: [from, o], strokeOpacity: 0, icons: [{icon: {path: 'M 0,-1 0,1',
+    strokeOpacity: .7, strokeColor: '#1E1F22', strokeWeight: 3, scale: 3}, offset: '0', repeat: '14px'}]});
+  const fitTo = pts => { const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend(p)); map.fitBounds(b, {top: 150, bottom: 90, left: 170, right: 170}); };
+  fitTo([from, o]);
+  const routes = await getRoutes(from, o);
+  if (tok !== routeTok || !routes) return null;     // no route service: keep the dashed line
+  siteLine.setMap(null); siteLine = null;
+  routes.slice(1).forEach(r => routeObjs.push(new google.maps.Polyline({map, path: r.path, strokeColor: '#BCC0C4', strokeWeight: 7, zIndex: 1})));
+  const main = routes[0];
+  routeObjs.push(new google.maps.Polyline({map, path: main.path, strokeColor: '#1558B0', strokeWeight: 10, zIndex: 2}));
+  routeObjs.push(new google.maps.Polyline({map, path: main.path, strokeColor: '#1A73E8', strokeWeight: 6, zIndex: 3}));
+  routes.slice(1).forEach(r => bubble(r.path[Math.floor(r.path.length * .55)], `${mins(r.min)}`, true));
+  bubble(main.path[Math.floor(main.path.length / 2)], `🚚 ${mins(main.min)}<small>${main.km.toFixed(1)} km</small>`);
+  fitTo(routes.flatMap(r => r.path));
+  return main;
+}
+
+const mins = m => m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
+function showResults(res, pick = 0) {
+  const p = res.site, best = res.ranked[pick], o = {lat: p.lat, lng: p.lng};
+  if (region !== best.reg) { region = best.reg; tabs(); drawMarkers(); }
+  sel = null; mark(REG[region].sites.findIndex(s => s.label === best.label), 'sel');
+  if (siteMk) siteMk.setMap(null); clearRoute();
+  const el = document.createElement('div'); el.className = 'sitepin'; el.innerHTML = '<b></b><span>Your site</span>';
+  siteMk = new HtmlPin(new google.maps.LatLng(o.lat, o.lng), el);
+  const est = res.src === 'estimate';
+  $('#side').innerHTML = `<div class="res" style="display:flex;flex-direction:column;gap:14px">
+    <div class="top"><div class="k">${pick ? 'Route from this plant' : 'Closest plant to your site'}</div><div class="n">${best.no}</div>
+      <div class="s">${AREA(best)} · ${best.out}</div>
+      <div class="eta"><div><b>${mins(best.min)}</b><span>${est ? 'est. drive time (rough)' : 'est. drive time, Google live traffic'}</span></div>
+        <div><b>${best.km.toFixed(1)} km</b><span>${est ? 'est. road distance' : 'by road'}</span></div></div>
+      <a class="det" id="det">Plant details →</a></div>
+    <div class="site">📍 ${p.name}${p.addr ? ` · <span style="font-weight:500">${p.addr}</span>` : ''}${p.acc ? ` (±${Math.round(p.acc)} m)` : ''}</div>
+    <div class="list">${res.ranked.map((s, i) => `<div class="row" data-i="${i}" style="${i === pick ? 'background:#FFF3EE' : ''}"><span class="b">${s.label}</span>
+      <span class="t">${AREA(s)}</span><span class="o"><b>${mins(s.min)}</b> · ${s.km.toFixed(1)} km</span></div>`).join('')}</div>
+    <a class="call" href="tel:085990222">Plan your pour: ${HOTLINE}<small>Our team confirms the plant and delivery time</small></a>
+    <button class="btn" id="clear">✕  Clear site</button>
+    <div class="note">${est ? `Drive times are rough estimates (straight line × ${ROAD_FACTOR}, ${TRUCK_KMH} km/h truck average). Turn on Routes API for real road times.`
+      : 'Drive time from the plant to your site by road, from Google. Loading, queue and site access add time.'}</div></div>`;
+  document.querySelectorAll('.res .row').forEach(r => r.onclick = () => showResults(res, +r.dataset.i));
+  $('#det').onclick = () => select(REG[region].sites.findIndex(s => s.label === best.label));
+  drawRoute(best, o).then(main => { if (!main || res.ranked[pick] !== best) return;   // real road route: show its time
+    const v = document.querySelectorAll('.res .eta b'), l = document.querySelectorAll('.res .eta span');
+    if (v.length) { v[0].textContent = mins(main.min); v[1].textContent = main.km.toFixed(1) + ' km';
+      l[0].textContent = 'drive time, Google route'; l[1].textContent = 'by road'; }
+    const row = document.querySelector(`.res .row[data-i="${pick}"] .o`); if (row) row.innerHTML = `<b>${mins(main.min)}</b> · ${main.km.toFixed(1)} km`;
+    best.min = main.min; best.km = main.km; });
+  $('#clear').onclick = () => { lastRes = null; site = null; siteMk && siteMk.setMap(null); clearRoute(); home(); };
+}
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCGF4-_Jc-kBQggkrWVCRfJFoikTwASk4Q&v=weekly&callback=initMap"></script></body></html>
