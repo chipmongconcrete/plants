@@ -17,14 +17,18 @@ h1{margin:10px 0 0;font-weight:400;font-size:42px;letter-spacing:-.5px;text-tran
   clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transition:background .25s,color .25s}
 .tab b{margin-left:8px;color:var(--or)}
 .tab:hover{background:#ECEAE6}.tab.on{background:var(--ink);color:#fff}.tab.on b{color:#FFB596}
-#map{min-height:0;background:#EDEBE7;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
+#map{min-height:0;position:relative;background:#EDEBE7}
+#map:after{content:"";position:absolute;right:0;top:0;width:40px;height:40px;z-index:5;pointer-events:none;background:linear-gradient(45deg,transparent 50%,var(--bg) 50.5%)}
+.fitall{width:40px;height:40px;margin:0 10px 10px;padding:0;border:0;border-radius:50%;background:#fff;color:#666;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.fitall:hover{color:var(--or)}.fitall:focus-visible{outline:3px solid var(--or);outline-offset:2px}.fitall svg{width:24px;height:24px;display:block}
+.pinwrap{position:absolute;left:0;top:0;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .maplibregl-ctrl-group button{width:40px;height:40px}
 /* logo pin */
 .mk{position:relative;width:0;height:0}
 .mk .pin{position:absolute;left:-26px;top:-66px;width:52px;height:52px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
   background:var(--or);box-shadow:0 6px 14px rgba(0,0,0,.28);border:3px solid #fff;transition:transform .25s,background .25s;cursor:pointer}
 .mk .pin i{position:absolute;inset:4px;border-radius:50%;background:#fff url(data:image/png;base64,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) center/86% no-repeat;transform:rotate(45deg)}
-.mk .shadow{position:absolute;left:-12px;top:-5px;width:24px;height:8px;border-radius:50%;background:rgba(0,0,0,.22);filter:blur(2px)}
+.mk .shadow{position:absolute;left:-12px;top:-5px;width:24px;height:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.32),transparent);pointer-events:none}
 .mk .num{position:absolute;left:12px;top:-80px;min-width:28px;height:26px;padding:0 7px;border-radius:13px;background:var(--ink);color:#fff;
   font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;white-space:nowrap}
 .mk .lbl{position:absolute;left:32px;top:-50px;white-space:nowrap;font-weight:800;font-size:14px;color:var(--ink);
@@ -38,7 +42,7 @@ h1{margin:10px 0 0;font-weight:400;font-size:42px;letter-spacing:-.5px;text-tran
 .mk.sel .num{background:var(--or)}
 .mk.dim{opacity:.35}
 .mk .ring{position:absolute;left:-26px;top:-66px;width:52px;height:52px;border-radius:50%;border:3px solid var(--or);opacity:0;pointer-events:none}
-.mk.sel .ring{animation:ring 1.6s ease-out infinite}
+.mk.sel .ring{animation:ring 1.6s ease-out 3}
 @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.2);opacity:0}}
 aside{min-height:0;display:flex;flex-direction:column;gap:14px;overflow:auto;padding-bottom:4px}
 .card{background:var(--or);color:#fff;padding:26px 28px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,0 100%);
@@ -73,7 +77,7 @@ em.ok{font-style:normal;font-size:12px;color:#1F7A3D;margin-left:6px}
 .find .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
 .find .h{font-size:20px;font-weight:700}
 .find .bar{position:relative}
-.find input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:13px 14px;border:2px solid var(--line);outline:0;background:#FAFAF9}
+.find input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);outline:0;background:#FAFAF9}
 .find input:focus{border-color:var(--or);background:#fff}
 .find .sug{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.16);display:none}
 .find .sug div{padding:11px 14px;font-size:14px;cursor:pointer;border-top:1px solid #EEE}.find .sug div:hover{background:#FFF3EE}
@@ -90,11 +94,11 @@ em.ok{font-style:normal;font-size:12px;color:#1F7A3D;margin-left:6px}
 .res .row .o b{color:var(--ink)}
 .res .call{display:block;text-align:center;font-weight:800;font-size:16px;color:#fff;background:var(--or);padding:16px;text-decoration:none}
 .res .call small{display:block;font-weight:600;font-size:13px;opacity:.9}
-.sitepin{position:relative;width:0;height:0}
+.sitepin{position:relative;width:0;height:0;pointer-events:none}
 .sitepin b{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#1A73E8;border:4px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.22),0 3px 8px rgba(0,0,0,.3)}
 .sitepin span{position:absolute;left:20px;top:-14px;white-space:nowrap;font-weight:800;font-size:13px;background:#1A73E8;color:#fff;padding:5px 9px}
 #map.picking{cursor:crosshair}
-.rb{position:relative;width:0;height:0}
+.rb{position:relative;width:0;height:0;pointer-events:none}
 .rb div{position:absolute;transform:translate(-50%,-125%);white-space:nowrap;background:#fff;color:var(--ink);font-weight:800;font-size:14px;
   padding:7px 11px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .rb div small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
@@ -132,7 +136,9 @@ function node(s, i) {
   wrap.innerHTML = `<div class="mk drop ${SIDE[s.label] || ''}" style="animation-delay:${.1 + i * .07}s"><div class="shadow"></div>
      <div class="ring"></div><div class="pin"><i></i></div><span class="num">${s.label}</span><span class="lbl">${AREA(s)}${s.plus ? ' ✓' : ''}</span></div>`;
   wrap.title = AREA(s);
-  wrap.addEventListener('click', e => { e.stopPropagation(); select(i); });
+  let down = null;                               // a drag that starts on a pin moves the map; only a real tap opens the plant
+  wrap.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  wrap.addEventListener('click', e => { e.stopPropagation(); if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return; select(i); });
   return wrap;
 }
 
@@ -152,7 +158,7 @@ function fit(animate = true) {
   const pts = REG[region].sites.filter(s => s.lat != null);
   pts.forEach(s => b.extend({lat: s.lat, lng: s.lon}));
   if (pts.length === 1) { map.panTo(b.getCenter()); map.setZoom(13); return; }
-  map.fitBounds(b, {top: 130, bottom: 70, left: 150, right: 150});
+  map.fitBounds(b, $('#map').clientWidth < 600 ? {top: 80, bottom: 30, left: 40, right: 60} : {top: 130, bottom: 70, left: 150, right: 180});
 }
 
 function overview() {
@@ -181,7 +187,7 @@ function overview() {
 function select(i) {
   const s = REG[region].sites[i];
   sel = i; mark(i, 'sel');
-  if (s.lat != null) { map.panTo({lat: s.lat, lng: s.lon}); setTimeout(() => map.setZoom(15), 450); } else fit();
+  if (s.lat != null) { map.panTo({lat: s.lat, lng: s.lon}); clearTimeout(zoomTimer); zoomTimer = setTimeout(() => { if (map.getZoom() < 15) map.setZoom(15); }, 450); } else fit();
   const rows = [['Output', s.out], ['Mixer', s.mixer], ['Cement silos', s.silos], ['Water storage', s.water],
                 ['Aggregate stock', s.agg], ['On site', s.util]];
   $('#side').innerHTML = `
@@ -195,36 +201,51 @@ function select(i) {
   $('#back').onclick = home;
 }
 
-function home() { sel = null; fit(); overview(); }
+function home() { sel = null; clearTimeout(zoomTimer); fit(); overview(); }
+function closePlant() { if (sel !== null) { sel = null; clearTimeout(zoomTimer); overview(); } }   // tap on empty map: close the plant card, keep the view
+function resetView() { sel = null; clearTimeout(zoomTimer); show('all'); }   // map button: every plant back in view
 function show(k, animate = true) { region = k; tabs(); drawMarkers(); fit(animate); overview(); }
 
+const EMBED = /embed=1/.test(location.search);
+let touched = 0, zoomTimer = null;               // touched: last time the visitor moved the map, so we never move it under their hand
 window.initMap = () => {
   map = new google.maps.Map($('#map'), {center: {lat: 11.56, lng: 104.89}, zoom: 11, mapTypeControl: false,
-    streetViewControl: false, fullscreenControl: true, clickableIcons: false, gestureHandling: 'greedy',
+    streetViewControl: false, fullscreenControl: true, zoomControl: true, cameraControl: false, clickableIcons: false,
+    gestureHandling: EMBED ? 'cooperative' : 'greedy', isFractionalZoomEnabled: true,
     styles: [{featureType: 'poi', elementType: 'labels', stylers: [{visibility: 'off'}]},
              {featureType: 'poi.business', stylers: [{visibility: 'off'}]},
              {featureType: 'transit', elementType: 'labels.icon', stylers: [{visibility: 'off'}]}]});
   HtmlPin = class extends google.maps.OverlayView {
     constructor(pos, el) { super(); this.pos = pos; this.el = el; this.setMap(map); }
-    onAdd() { this.el.style.position = 'absolute'; google.maps.OverlayView.preventMapHitsAndGesturesFrom(this.el);
+    onAdd() { this.el.classList.add('pinwrap'); google.maps.OverlayView.preventMapHitsFrom(this.el);   // clicks only: drag, wheel and pinch still reach the map
       this.getPanes().overlayMouseTarget.appendChild(this.el); }
     draw() { const p = this.getProjection().fromLatLngToDivPixel(this.pos);
-      this.el.style.left = p.x + 'px'; this.el.style.top = p.y + 'px'; }
+      this.el.style.transform = `translate3d(${p.x}px,${p.y}px,0)`; }
     onRemove() { this.el.remove(); }
     getElement() { return this.el; }
   };
-  map.addListener('click', e => picking ? pickAt(e.latLng) : home());
+  map.addListener('click', e => picking ? pickAt(e.latLng) : closePlant());
   map.addListener('zoom_changed', () => {
     const z = map.getZoom(); $('#map').classList.toggle('far', z < 10.3);
-    if (sel === null && region !== 'all' && z > 13) map.setZoom(13);
   });
+  const fitBtn = document.createElement('button'); fitBtn.type = 'button'; fitBtn.className = 'fitall';
+  fitBtn.title = 'Show all plants'; fitBtn.setAttribute('aria-label', 'Show all plants');
+  fitBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M12 17s4-3.6 4-6.6a4 4 0 0 0-8 0C8 13.400 12 17 12 17z"/><circle cx="12" cy="10.400" r=".8" fill="currentColor"/></svg>`;
+  fitBtn.onclick = () => resetView();
+  map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(fitBtn);
+  const hand = () => { touched = performance.now(); clearTimeout(zoomTimer); };
+  ['pointerdown', 'wheel', 'touchstart'].forEach(t => $('#map').addEventListener(t, hand, {capture: true, passive: true}));
+  if (EMBED) {                                   // inside the profile page: the page scrolls normally until the visitor uses the map
+    $('#map').addEventListener('pointerdown', () => map.setOptions({gestureHandling: 'greedy'}), {capture: true, passive: true});
+    document.documentElement.addEventListener('mouseleave', () => map.setOptions({gestureHandling: 'cooperative'}));
+  }
   addEventListener('keydown', e => { if (e.key === 'Escape') home(); });
   show({'#sihanoukville': 'shv', '#all': 'all'}[location.hash] || 'pp', false);
 };
 </script>
 
 <script>
-const ROAD_FACTOR = 1.35, TRUCK_KMH = 25, HOTLINE = '085 990 222 / 069 990 222 / 066 990 222';
+const ROAD_FACTOR = 1.35, TRUCK_MIN = 30, TRUCK_MAX = 35, HOTLINE = '085 990 222 / 069 990 222 / 066 990 222';
 let site = null, siteMk = null, siteLine = null, routeObjs = [], routeTok = 0, picking = false, lastRes = null, sugTimer = null, session = null;
 const ALL = [...DATA.pp.sites.map(s => ({...s, reg: 'pp'})), ...DATA.shv.sites.map(s => ({...s, reg: 'shv'}))].filter(s => s.lat != null);
 const km = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng);
@@ -269,6 +290,8 @@ overview = function () {
   q.onkeydown = e => { if (e.key === 'Enter') { const p = parseInput(q.value); if (p) setSite(p); else { const f = $('#sug div'); f ? f.click() : say('No match. Try a place name, a plus code or lat, lng.', true); } } };
   if (lastRes) $('#again').onclick = e => { e.preventDefault(); showResults(lastRes); };
 };
+const _resetView = resetView;                     // also take the site pin and route off the map; "Back to the results" brings them back
+resetView = function () { routeTok++; clearRoute(); if (siteMk) { siteMk.setMap(null); siteMk = null; } _resetView(); };
 const say = (t, err) => { const m = $('#msg'); if (m) { m.textContent = t; m.classList.toggle('err', !!err); } };
 
 function togglePick() { picking = !picking; $('#map').classList.toggle('picking', picking);
@@ -311,16 +334,16 @@ async function driveTimes(o, cands) {
     const {RouteMatrix} = await google.maps.importLibrary('routes');
     const {matrix} = await RouteMatrix.computeRouteMatrix({origins: cands.map(s => ({lat: s.lat, lng: s.lon})), destinations: [o],
       travelMode: 'DRIVING', fields: ['durationMillis', 'distanceMeters', 'condition']});
-    const out = matrix.rows.map(r => r.items[0]).map(it => it && it.durationMillis != null ? {min: it.durationMillis / 60000, km: it.distanceMeters / 1000} : null);
+    const out = matrix.rows.map(r => r.items[0]).map(it => it && it.durationMillis != null ? {min: truckMin(it.distanceMeters / 1000), km: it.distanceMeters / 1000} : null);
     if (out.some(Boolean)) return {src: 'google', out};
   } catch (e) { console.warn('Routes API unavailable:', e); }
   try {                                          // legacy Distance Matrix
     const r = await new google.maps.DistanceMatrixService().getDistanceMatrix({origins: cands.map(s => ({lat: s.lat, lng: s.lon})),
       destinations: [o], travelMode: 'DRIVING'});
-    const out = r.rows.map(x => x.elements[0]).map(e => e.status === 'OK' ? {min: e.duration.value / 60, km: e.distance.value / 1000} : null);
+    const out = r.rows.map(x => x.elements[0]).map(e => e.status === 'OK' ? {min: truckMin(e.distance.value / 1000), km: e.distance.value / 1000} : null);
     if (out.some(Boolean)) return {src: 'google', out};
   } catch (e) { console.warn('Distance Matrix unavailable:', e); }
-  return {src: 'estimate', out: cands.map(s => { const k = km(o, {lat: s.lat, lng: s.lon}) * ROAD_FACTOR; return {km: k, min: k / TRUCK_KMH * 60}; })};
+  return {src: 'estimate', out: cands.map(s => { const k = km(o, {lat: s.lat, lng: s.lon}) * ROAD_FACTOR; return {km: k, min: truckMin(k)}; })};
 }
 
 async function setSite(p) {
@@ -328,7 +351,7 @@ async function setSite(p) {
   const o = {lat: p.lat, lng: p.lng};
   const cands = ALL.map(s => ({...s, d: km(o, {lat: s.lat, lng: s.lon})})).sort((a, b) => a.d - b.d).slice(0, 4);
   const {src, out} = await driveTimes(o, cands);
-  const ranked = cands.map((s, i) => ({...s, ...(out[i] || {km: s.d * ROAD_FACTOR, min: s.d * ROAD_FACTOR / TRUCK_KMH * 60})}))
+  const ranked = cands.map((s, i) => ({...s, ...(out[i] || {km: s.d * ROAD_FACTOR, min: truckMin(s.d * ROAD_FACTOR)})}))
     .sort((a, b) => a.min - b.min);
   lastRes = {site: p, ranked, src}; showResults(lastRes);
 }
@@ -341,13 +364,13 @@ async function getRoutes(from, to) {
     const {Route} = await google.maps.importLibrary('routes');
     const {routes} = await Route.computeRoutes({origin: from, destination: to, travelMode: 'DRIVING', computeAlternativeRoutes: true,
       fields: ['path', 'durationMillis', 'distanceMeters']});
-    const out = (routes || []).map(r => ({path: (r.path || []).map(toLL), min: r.durationMillis / 60000, km: r.distanceMeters / 1000}))
+    const out = (routes || []).map(r => ({path: (r.path || []).map(toLL), min: truckMin(r.distanceMeters / 1000), km: r.distanceMeters / 1000}))
       .filter(r => r.path.length > 1);
     if (out.length) return out;
   } catch (e) { console.warn('Routes API (route) unavailable:', e); }
   try {                                            // legacy Directions
     const r = await new google.maps.DirectionsService().route({origin: from, destination: to, travelMode: 'DRIVING', provideRouteAlternatives: true});
-    const out = r.routes.map(x => ({path: x.overview_path.map(toLL), min: x.legs[0].duration.value / 60, km: x.legs[0].distance.value / 1000}));
+    const out = r.routes.map(x => ({path: x.overview_path.map(toLL), min: truckMin(x.legs[0].distance.value / 1000), km: x.legs[0].distance.value / 1000}));
     if (out.length) return out;
   } catch (e) { console.warn('Directions unavailable:', e); }
   return null;
@@ -359,8 +382,10 @@ async function drawRoute(plant, o) {
   const from = {lat: plant.lat, lng: plant.lon};
   siteLine = new google.maps.Polyline({map, path: [from, o], strokeOpacity: 0, icons: [{icon: {path: 'M 0,-1 0,1',
     strokeOpacity: .7, strokeColor: '#1E1F22', strokeWeight: 3, scale: 3}, offset: '0', repeat: '14px'}]});
-  const fitTo = pts => { const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend(p)); map.fitBounds(b, {top: 150, bottom: 90, left: 170, right: 170}); };
-  fitTo([from, o]);
+  const fitTo = pts => { const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend(p));
+    const c = b.getCenter(); b.extend({lat: c.lat() + .004, lng: c.lng() + .004}); b.extend({lat: c.lat() - .004, lng: c.lng() - .004});
+    map.fitBounds(b, $('#map').clientWidth < 600 ? {top: 90, bottom: 40, left: 55, right: 65} : {top: 150, bottom: 90, left: 170, right: 170}); };
+  const t0 = performance.now(); fitTo([from, o]);
   const routes = await getRoutes(from, o);
   if (tok !== routeTok || !routes) return null;     // no route service: keep the dashed line
   siteLine.setMap(null); siteLine = null;
@@ -368,13 +393,17 @@ async function drawRoute(plant, o) {
   const main = routes[0];
   routeObjs.push(new google.maps.Polyline({map, path: main.path, strokeColor: '#1558B0', strokeWeight: 10, zIndex: 2}));
   routeObjs.push(new google.maps.Polyline({map, path: main.path, strokeColor: '#1A73E8', strokeWeight: 6, zIndex: 3}));
-  routes.slice(1).forEach(r => bubble(r.path[Math.floor(r.path.length * .55)], `${mins(r.min)}`, true));
-  bubble(main.path[Math.floor(main.path.length / 2)], `🚚 ${mins(main.min)}<small>${main.km.toFixed(1)} km</small>`);
-  fitTo(routes.flatMap(r => r.path));
+  routes.slice(1).forEach(r => bubble(r.path[Math.floor(r.path.length * .55)], `${truckTime(r.km)}`, true));
+  bubble(main.path[Math.floor(main.path.length / 2)], `🚚 ${truckTime(main.km)}<small>${main.km.toFixed(1)} km</small>`);
+  if (touched < t0) fitTo(routes.flatMap(r => r.path));
   return main;
 }
 
-const mins = m => m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
+// truck time from road distance: fastest (TRUCK_MAX km/h) to slowest (TRUCK_MIN km/h)
+const truckMin = k => k / TRUCK_MIN * 60;
+const truckTime = k => { const a = Math.max(1, Math.round(k / TRUCK_MAX * 60)), b = Math.max(1, Math.round(truckMin(k)));
+  return a === b ? mins(a) : b < 60 ? `${a}–${b} min` : `${mins(a)} – ${mins(b)}`; };
+const mins = m => m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
 function showResults(res, pick = 0) {
   const p = res.site, best = res.ranked[pick], o = {lat: p.lat, lng: p.lng};
   if (region !== best.reg) { region = best.reg; tabs(); drawMarkers(); }
@@ -386,23 +415,23 @@ function showResults(res, pick = 0) {
   $('#side').innerHTML = `<div class="res" style="display:flex;flex-direction:column;gap:14px">
     <div class="top"><div class="k">${pick ? 'Route from this plant' : 'Closest plant to your site'}</div><div class="n">${best.no}</div>
       <div class="s">${AREA(best)} · ${best.out}</div>
-      <div class="eta"><div><b>${mins(best.min)}</b><span>${est ? 'est. drive time (rough)' : 'est. drive time, Google live traffic'}</span></div>
+      <div class="eta"><div><b>${truckTime(best.km)}</b><span>est. truck drive time</span></div>
         <div><b>${best.km.toFixed(1)} km</b><span>${est ? 'est. road distance' : 'by road'}</span></div></div>
       <a class="det" id="det">Plant details →</a></div>
     <div class="site">📍 ${p.name}${p.addr ? ` · <span style="font-weight:500">${p.addr}</span>` : ''}${p.acc ? ` (±${Math.round(p.acc)} m)` : ''}</div>
     <div class="list">${res.ranked.map((s, i) => `<div class="row" data-i="${i}" style="${i === pick ? 'background:#FFF3EE' : ''}"><span class="b">${s.label}</span>
-      <span class="t">${AREA(s)}</span><span class="o"><b>${mins(s.min)}</b> · ${s.km.toFixed(1)} km</span></div>`).join('')}</div>
+      <span class="t">${AREA(s)}</span><span class="o"><b>${truckTime(s.km)}</b> · ${s.km.toFixed(1)} km</span></div>`).join('')}</div>
     <a class="call" href="tel:085990222">Plan your pour: ${HOTLINE}<small>Our team confirms the plant and delivery time</small></a>
     <button class="btn" id="clear">✕  Clear site</button>
-    <div class="note">${est ? `Drive times are rough estimates (straight line × ${ROAD_FACTOR}, ${TRUCK_KMH} km/h truck average). Turn on Routes API for real road times.`
-      : 'Drive time from the plant to your site by road, from Google. Loading, queue and site access add time.'}</div></div>`;
+    <div class="note">${est ? `Truck averages ${TRUCK_MIN}–${TRUCK_MAX} km/h. Road distance here is a rough estimate (straight line × ${ROAD_FACTOR}).`
+      : `Truck drive time at an average ${TRUCK_MIN}–${TRUCK_MAX} km/h, road distance from Google. Loading, queue and site access add time.`}</div></div>`;
   document.querySelectorAll('.res .row').forEach(r => r.onclick = () => showResults(res, +r.dataset.i));
   $('#det').onclick = () => select(REG[region].sites.findIndex(s => s.label === best.label));
   drawRoute(best, o).then(main => { if (!main || res.ranked[pick] !== best) return;   // real road route: show its time
     const v = document.querySelectorAll('.res .eta b'), l = document.querySelectorAll('.res .eta span');
-    if (v.length) { v[0].textContent = mins(main.min); v[1].textContent = main.km.toFixed(1) + ' km';
-      l[0].textContent = 'drive time, Google route'; l[1].textContent = 'by road'; }
-    const row = document.querySelector(`.res .row[data-i="${pick}"] .o`); if (row) row.innerHTML = `<b>${mins(main.min)}</b> · ${main.km.toFixed(1)} km`;
+    if (v.length) { v[0].textContent = truckTime(main.km); v[1].textContent = main.km.toFixed(1) + ' km';
+      l[0].textContent = 'est. truck drive time'; l[1].textContent = 'by road'; }
+    const row = document.querySelector(`.res .row[data-i="${pick}"] .o`); if (row) row.innerHTML = `<b>${truckTime(main.km)}</b> · ${main.km.toFixed(1)} km`;
     best.min = main.min; best.km = main.km; });
   $('#clear').onclick = () => { lastRes = null; site = null; siteMk && siteMk.setMap(null); clearRoute(); home(); };
 }
