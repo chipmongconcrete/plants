@@ -242,7 +242,7 @@ function overview() {
 
 function select(i) {
   const s = REG[region].sites[i];
-  sel = i; mark(i, 'sel'); const pe = el(i); if (pe) spinPlant(pe.querySelector('canvas'));
+  sel = i; mark(i, 'sel');
   if (s.lat != null) { refit = () => map.setCenter({lat: s.lat, lng: s.lon}); fitAt = performance.now(); lean(60, 16.2); map.panTo({lat: s.lat, lng: s.lon}); } else fit();
   const rows = [['Output', s.out], ['Mixer', s.mixer], ['Cement silos', s.silos], ['Water storage', s.water],
                 ['Aggregate stock', s.agg], ['On site', s.util]];
@@ -270,15 +270,11 @@ const A3D = new URL('assets/', location.href).href;
 // the plant is drawn once per map angle and copied to every marker, so moving the map costs nothing extra
 let paintQ = 0;
 function paintPlants() { if (!stamp || paintQ) return; paintQ = requestAnimationFrame(() => { paintQ = 0; const img = stamp.draw(map.getHeading() || 0, map.getTilt() || 0);
-  document.querySelectorAll('.mk canvas').forEach(c => { if (!c.spin) put3d(c, img); }); }); }
+  document.querySelectorAll('.mk canvas').forEach(c => put3d(c, img)); }); }   // plants never spin by themselves (owner, 25 Dec 2026)
 let artPx = 0;                                     // marker pictures are kept at the size they are shown, so they stay sharp
 function put3d(c, img) { if (!img) return; if (artPx && c.width !== artPx) c.width = c.height = artPx; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); }
 function sizePlants() { const z = map.getZoom(), s = $('#map').clientWidth < 600 ? .8 : 1; ph = Math.round(s * 1.3 * Math.max(62, Math.min(190, 70 + (z - 10.3) * 17)));
   $('#map').style.setProperty('--ph', ph + 'px'); const px = Math.min(360, Math.ceil(ph * (devicePixelRatio || 1) * 1.35 / 30) * 30); if (px !== artPx) { artPx = px; paintPlants(); } }
-function spinPlant(c) {                            // the chosen plant turns round once
-  if (!stamp || !c || c.spin || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const t0 = performance.now(); c.spin = 1;
-  const f = now => { const t = Math.min(1, (now - t0) / 1800), e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; put3d(c, stamp.draw(map.getHeading() || 0, map.getTilt() || 0, e * Math.PI * 2));
-    if (t < 1 && c.isConnected) requestAnimationFrame(f); else c.spin = 0; }; requestAnimationFrame(f); }
 // framing a view lays the map flat: lean it back once it has arrived, unless the visitor chose 2D or is moving the map
 let leanOn = null, leanRaf = 0;
 window.lean = (tilt = TILT, zoom = null) => {
