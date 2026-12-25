@@ -92,7 +92,11 @@ em.ok{font-style:normal;font-size:12px;color:#1F7A3D;margin-left:6px}
 .res .eta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .res .eta div{background:rgba(255,255,255,.1);padding:12px 14px}.res .eta b{display:block;font-size:28px}.res .eta span{font-size:12px;opacity:.8}
 .res .row .o b{color:var(--ink)}
-.res .call{display:block;text-align:center;font-weight:800;font-size:16px;color:#fff;background:var(--or);padding:16px;text-decoration:none}
+.res .call{text-align:center;font-weight:800;font-size:16px;color:#fff;background:var(--or);padding:16px 12px 14px}
+.res .lines{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.res .lines a{background:#fff;color:var(--ink);text-decoration:none;font-size:15px;line-height:20px;padding:12px 2px;white-space:nowrap;transition:background .15s,color .15s}
+.res .lines a:hover,.res .lines a:focus-visible{background:var(--ink);color:#fff}
+@media (max-width:379px){.res .lines{grid-template-columns:1fr}}
 .res .call small{display:block;font-weight:600;font-size:13px;opacity:.9}
 .sitepin{position:relative;width:0;height:0;pointer-events:none}
 .sitepin b{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#1A73E8;border:4px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.22),0 3px 8px rgba(0,0,0,.3)}
@@ -421,7 +425,9 @@ function showResults(res, pick = 0) {
     <div class="site">📍 ${p.name}${p.addr ? ` · <span style="font-weight:500">${p.addr}</span>` : ''}${p.acc ? ` (±${Math.round(p.acc)} m)` : ''}</div>
     <div class="list">${res.ranked.map((s, i) => `<div class="row" data-i="${i}" style="${i === pick ? 'background:#FFF3EE' : ''}"><span class="b">${s.label}</span>
       <span class="t">${AREA(s)}</span><span class="o"><b>${truckTime(s.km)}</b> · ${s.km.toFixed(1)} km</span></div>`).join('')}</div>
-    <a class="call" href="tel:085990222">Plan your pour: ${HOTLINE}<small>Our team confirms the plant and delivery time</small></a>
+    <div class="call">Plan your pour: choose a line to call
+      <div class="lines">${HOTLINE.split(' / ').map(n => `<a href="tel:+855${n.replace(/ /g, '').slice(1)}" aria-label="Call ${n}">${n}</a>`).join('')}</div>
+      <small>Our team confirms the plant and delivery time</small></div>
     <button class="btn" id="clear">✕  Clear site</button>
     <div class="note">${est ? `Truck averages ${TRUCK_MIN}–${TRUCK_MAX} km/h. Road distance here is a rough estimate (straight line × ${ROAD_FACTOR}).`
       : `Truck drive time at an average ${TRUCK_MIN}–${TRUCK_MAX} km/h, road distance from Google. Loading, queue and site access add time.`}</div></div>`;

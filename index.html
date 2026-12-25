@@ -41,7 +41,15 @@ h4{font-size:18px}
 .links{display:flex;gap:4px;align-items:center}
 .links a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;color:#fff;transition:color .2s}
 .nav.solid .links a{color:var(--ink)}.links a:hover{color:var(--or)!important}
-.links a.cta-s{background:var(--or);color:#fff!important;padding:10px 16px;margin-left:8px}
+/* choose a line to call */
+.callm{position:relative;display:inline-block}.callm summary{cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}
+.callm summary::-webkit-details-marker{display:none}.callm summary:after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 10px;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.callm[open] summary:after{transform:translateY(4px) rotate(225deg)}
+.callm .lines{position:absolute;z-index:5;min-width:100%;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.callm .lines a,.links .callm .lines a{display:block;padding:14px 20px;margin:0;color:var(--ink)!important;font-weight:800;font-size:17px;white-space:nowrap;text-decoration:none;border-bottom:1px solid var(--line)}
+.callm .lines a:last-child{border-bottom:0}.callm .lines a:hover,.callm .lines a:focus-visible{background:var(--or);color:#fff!important}
+.links .callm{margin-left:8px}.links .cta-s{background:var(--or);color:#fff;font-weight:700;font-size:14px;padding:10px 16px}.links .callm .lines{right:0;top:calc(100% + 8px)}
+.hero .callm .lines{left:0;bottom:calc(100% + 8px)}
 .burger{display:none;background:none;border:0;font-size:26px;color:#fff;cursor:pointer;padding:6px 10px}
 .nav.solid .burger{color:var(--ink)}
 /* hero */
@@ -161,7 +169,7 @@ footer{margin-top:clamp(60px,8vw,100px);padding:22px clamp(20px,4vw,48px);border
   .links{position:fixed;inset:60px 0 auto;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 18px;gap:0;
     box-shadow:0 12px 24px rgba(0,0,0,.12);transform:translateY(-130%);transition:transform .35s}
   .links.open{transform:none}.links a{color:var(--ink)!important;padding:14px 8px;border-bottom:1px solid var(--line)}
-  .links a.cta-s{margin:12px 0 0;text-align:center}
+  .links .callm{margin:12px 0 0}.links .cta-s{text-align:center;padding:14px}.links .callm .lines{position:static;box-shadow:none}.links .callm .lines a{text-align:center}
   .burger{display:block}
 }
 @media (max-width:600px){
@@ -179,7 +187,7 @@ footer{margin-top:clamp(60px,8vw,100px);padding:22px clamp(20px,4vw,48px);border
 <button class="burger" id="burger" aria-label="Menu">☰</button>
 <nav class="links" id="links"><a href="#about">About</a><a href="#solutions">Solutions</a><a href="#plants">Plants</a>
 <a href="#map">Plant map</a><a href="#fleet">Fleet</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-<a class="cta-s" href="tel:+85585990222">085 990 222</a></nav></header>
+<details class="callm"><summary class="cta-s">Call us</summary><div class="lines"><a href="tel:+85585990222">085 990 222</a><a href="tel:+85569990222">069 990 222</a><a href="tel:+85566990222">066 990 222</a></div></details></nav></header>
 <section class="hero" id="top">
   <img class="hero-bg" src="assets/2829bccd06.jpg" alt="Chip Mong Concrete batching plant">
   <div class="hero-in">
@@ -192,7 +200,7 @@ footer{margin-top:clamp(60px,8vw,100px);padding:22px clamp(20px,4vw,48px);border
       <div><b data-count="186">186</b><span>mixer trucks</span></div>
       <div><b data-count="39">39</b><span>pump trucks</span></div>
     </div>
-    <div class="cta rv"><a class="btn or" href="map.html">Find your nearest plant ↗</a><a class="btn ghost" href="tel:+85585990222">Call 085 990 222</a></div>
+    <div class="cta rv"><a class="btn or" href="map.html">Find your nearest plant ↗</a><details class="callm"><summary class="btn ghost">Call our team</summary><div class="lines"><a href="tel:+85585990222">085 990 222</a><a href="tel:+85569990222">069 990 222</a><a href="tel:+85566990222">066 990 222</a></div></details></div>
   </div>
   <a class="down" href="#about" aria-label="Scroll down">↓</a>
 </section><section class="s light" id="about"><div class="wrap">
@@ -249,7 +257,7 @@ footer{margin-top:clamp(60px,8vw,100px);padding:22px clamp(20px,4vw,48px);border
   <div class="spec" id="tab-pump"><img src="assets/c5d0bcd3ff.jpg" alt="Pump truck" loading="lazy"><div><h4>Boom specification</h4><table><tr><td>Folding type</td><td>4-stage Z-folding</td></tr><tr><td>Slewing angle</td><td>370°</td></tr><tr><td>Max. vertical reach</td><td>37 m</td></tr><tr><td>Max. horizontal reach</td><td>32.7 m</td></tr><tr><td>Max. depth reach</td><td>24.4 m (incl. 3 m end hose)</td></tr><tr><td>Unfolding height</td><td>8.7 m</td></tr><tr><td>End hose length</td><td>3 m</td></tr><tr><td>Delivery pipe dia.</td><td>125 mm</td></tr></table></div></div>
   </div></section><section class="s light" id="projects"><div class="wrap">
   <div class='sh rv'><span class='num'>08</span><div><div class='kick'>Project references</div><h2>Projects that rely on us</h2><p class=lead>High-rise, institutions and infrastructure, up to 77 floors.</p></div></div>
-  <div class="filters rv"><button class="on" data-f="all">All <i>28</i></button><button data-f='0'>High-rise <i>11</i></button><button data-f='1'>Buildings &amp; institutions <i>9</i></button><button data-f='2'>Infrastructure <i>8</i></button></div>
+  <div class="filters rv"><button class="on" data-f="all">All <i>27</i></button><button data-f='0'>High-rise <i>10</i></button><button data-f='1'>Buildings &amp; institutions <i>9</i></button><button data-f='2'>Infrastructure <i>8</i></button></div>
   <div class="grid pgrid"><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/3c55a26742.jpg" alt="NAGA3" loading="lazy"></div>
       <figcaption><b>NAGA3</b><span>75 floors</span></figcaption></figure><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/526e2c30aa.jpg" alt="Time Square 3 TK" loading="lazy"></div>
       <figcaption><b>Time Square 3 TK</b><span>33 floors</span></figcaption></figure><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/c18c6b1c18.jpg" alt="The Gateway" loading="lazy"></div>
@@ -259,8 +267,7 @@ footer{margin-top:clamp(60px,8vw,100px);padding:22px clamp(20px,4vw,48px);border
       <figcaption><b>Norodom Business Tower</b><span>45 floors</span></figcaption></figure><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/67113bc697.jpg" alt="Chip Mong Tower" loading="lazy"></div>
       <figcaption><b>Chip Mong Tower</b><span>45 floors</span></figcaption></figure><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/68f700d282.jpg" alt="HNH Condo" loading="lazy"></div>
       <figcaption><b>HNH Condo</b><span>37 floors</span></figcaption></figure><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/32f62a0ceb.jpg" alt="Hattha Bank Tower" loading="lazy"></div>
-      <figcaption><b>Hattha Bank Tower</b><span>22 floors</span></figcaption></figure><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/d6deeb4fde.jpg" alt="Norodom Business Tower" loading="lazy"></div>
-      <figcaption><b>Norodom Business Tower</b><span>45 floors</span></figcaption></figure><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/cf396e3147.jpg" alt="J-Tower" loading="lazy"></div>
+      <figcaption><b>Hattha Bank Tower</b><span>22 floors</span></figcaption></figure><figure class="pc rv" data-f="0"><div class="ph"><img src="assets/cf396e3147.jpg" alt="J-Tower" loading="lazy"></div>
       <figcaption><b>J-Tower</b><span>77 floors</span></figcaption></figure><figure class="pc rv" data-f="1"><div class="ph"><img src="assets/8f7205f11b.jpg" alt="CIA First International School" loading="lazy"></div>
       <figcaption><b>CIA First International School</b></figcaption></figure><figure class="pc rv" data-f="1"><div class="ph"><img src="assets/909ee4b3ff.jpg" alt="The Emion Hotel" loading="lazy"></div>
       <figcaption><b>The Emion Hotel</b><span>20 floors</span></figcaption></figure><figure class="pc rv" data-f="1"><div class="ph"><img src="assets/a5059eb5d5.jpg" alt="Skylar by Meridian" loading="lazy"></div>
@@ -305,6 +312,8 @@ function onScroll() { const h = document.documentElement.scrollHeight - innerHei
   bar.style.width = (scrollY / h * 100) + '%'; nav.classList.toggle('solid', scrollY > innerHeight * .6); }
 addEventListener('scroll', onScroll, {passive: true}); onScroll();
 $('#burger').onclick = () => $('#links').classList.toggle('open');
+addEventListener('click', e => document.querySelectorAll('.callm[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.lines a')) d.open = false; }));
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.callm[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 $$('#links a').forEach(a => a.onclick = () => $('#links').classList.remove('open'));
 // truck tabs
 $$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.classList.toggle('on', x === b));
