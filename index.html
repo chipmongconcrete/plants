@@ -135,6 +135,17 @@ h4{font-size:18px}
 table{width:100%;border-collapse:collapse}td{padding:11px 8px;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
 td:last-child{text-align:right;font-weight:700}
 .b{display:inline-block;background:var(--or);color:#fff;font-weight:800;font-size:13px;padding:3px 9px;min-width:44px;text-align:center}
+/* pumps in 3D */
+.p3{margin-top:clamp(28px,4vw,48px);background:#fff;color:var(--ink)}
+.p3v{position:relative;aspect-ratio:2/1;max-height:78vh;width:100%;background:linear-gradient(#cfd4d8,#eceae6);overflow:hidden;cursor:grab}.p3v:active{cursor:grabbing}
+.p3v img,.p3v canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.p3v canvas{opacity:0;transition:opacity .5s}.p3.live canvas{opacity:1}.p3.live .p3v img{opacity:0;transition:opacity .5s}
+.p3h{position:absolute;left:18px;bottom:14px;font-size:14px;font-weight:700;color:var(--ink2);opacity:0;transition:opacity .4s;pointer-events:none}.p3.live .p3h{opacity:1}.p3.used .p3h{opacity:0}
+.p3b{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:18px clamp(16px,2vw,26px)}.p3m,.p3c{display:flex;gap:8px}
+.p3b button{font:inherit;font-weight:800;font-size:15px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}.p3b button.on{background:var(--ink);color:#fff}
+#p3u{background:var(--or);border-color:var(--or);color:#fff}#p3u[hidden]{display:none}.p3b .ic{padding:0;width:46px;font-size:22px;line-height:1}
+.p3b button:focus-visible{outline:3px solid var(--or);outline-offset:3px}.p3b p{margin:0;flex:1 1 260px;font-size:16px;color:var(--ink2)}
+@media(max-width:760px){.p3v{aspect-ratio:1/1;max-height:70svh}.p3m,.p3c{width:100%}.p3m button,#p3u{flex:1;padding:10px 8px;font-size:14px}.p3b p{flex-basis:100%}}
+@media(max-height:500px){.p3v{max-height:64svh}}
 /* fleet */
 .fleet{grid-template-columns:repeat(3,1fr)}
 .fc .ph,.pc .ph{overflow:hidden;aspect-ratio:4/3;background:#333}
@@ -282,6 +293,11 @@ footer{margin-top:clamp(60px,8vw,100px);padding:22px clamp(20px,4vw,48px);border
       <b data-count="186">186</b><h4>Mixer trucks</h4><p>Each truck carries up to 8 m³ of concrete, depending on road conditions.</p></div><div class="fc rv"><div class="ph"><img src="assets/a1f93a675a.jpg" alt="Pump trucks" loading="lazy"></div>
       <b data-count="39">39</b><h4>Pump trucks</h4><p>A typical boom pump reaches about 40 m vertically and 38 m horizontally.</p></div><div class="fc rv"><div class="ph"><img src="assets/3f0acc561d.jpg" alt="Stationary pumps" loading="lazy"></div>
       <b data-count="9">9</b><h4>Stationary pumps</h4><p>Reach about 250–300 m vertically, for high-rise buildings.</p></div></div>
+  <div class="p3 rv" id="p3" data-v="036a065d">
+    <div class="p3v" id="p3v" role="img" aria-label="3D model of a Chip Mong Concrete pump truck"><img src="assets/pump-3d-poster.jpg?v=036a065d" alt="" loading="lazy"><span class="p3h">Drag to turn</span></div>
+    <div class="p3b"><div class="p3m" role="group" aria-label="Choose a pump"><button class="on" data-m="truck" aria-pressed="true">Pump truck</button><button data-m="station" aria-pressed="false">Stationary pump</button></div>
+      <div class="p3c"><button id="p3u" aria-pressed="false">Unfold the boom</button><button class="ic" data-turn="-0.6" aria-label="Turn left">&#8630;</button><button class="ic" data-turn="0.6" aria-label="Turn right">&#8631;</button></div>
+      <p id="p3t" aria-live="polite">Reaches <b>37 m</b> up and <b>32.7 m</b> out with a 4-stage Z-folding boom.</p></div></div>
   <div class="tabs rv" role="tablist"><button class="on" data-tab="mixer">Mixer truck</button><button data-tab="pump">Pump truck</button></div>
   <div class="spec on" id="tab-mixer"><img src="assets/65f0dbf3bb.jpg" alt="Mixer truck" loading="lazy"><div><h4>Chassis</h4><table><tr><td>Engine brand</td><td>P11C-WB</td></tr><tr><td>Cab</td><td>SANY Cab CB318</td></tr></table><h4>Overall specification</h4><table><tr><td>Curb weight</td><td>13,700 kg</td></tr><tr><td>GVW</td><td>37,700 kg</td></tr><tr><td>Dimension (L×H×W)</td><td>9300×2500×3985 mm</td></tr><tr><td>Wheel base</td><td>3720+1350 mm</td></tr></table><h4>Drum</h4><table><tr><td>Mix capacity</td><td>10 m³</td></tr><tr><td>Feeding speed</td><td>≥ 8 m³/min</td></tr><tr><td>Discharge speed</td><td>≥ 5 m³/min</td></tr><tr><td>Water tank</td><td>800 L</td></tr></table></div></div>
   <div class="spec" id="tab-pump"><img src="assets/c5d0bcd3ff.jpg" alt="Pump truck" loading="lazy"><div><h4>Boom specification</h4><table><tr><td>Folding type</td><td>4-stage Z-folding</td></tr><tr><td>Slewing angle</td><td>370°</td></tr><tr><td>Max. vertical reach</td><td>37 m</td></tr><tr><td>Max. horizontal reach</td><td>32.7 m</td></tr><tr><td>Max. depth reach</td><td>24.4 m (incl. 3 m end hose)</td></tr><tr><td>Unfolding height</td><td>8.7 m</td></tr><tr><td>End hose length</td><td>3 m</td></tr><tr><td>Delivery pipe dia.</td><td>125 mm</td></tr></table></div></div>
@@ -345,6 +361,20 @@ $('#burger').onclick = () => $('#links').classList.toggle('open');
 addEventListener('click', e => document.querySelectorAll('.callm[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.lines a')) d.open = false; }));
 addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.callm[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 $$('#links a').forEach(a => a.onclick = () => $('#links').classList.remove('open'));
+// pumps in 3D: nothing is downloaded until the visitor gets near this section
+{ const p3 = $('#p3'), box = $('#p3v'), un = $('#p3u'), txt = $('#p3t'), v = '?v=' + p3.dataset.v; let api, model = 'truck', busy;
+  const words = {truck: ['3D model of a Chip Mong Concrete pump truck', 'Reaches <b>37 m</b> up and <b>32.7 m</b> out with a 4-stage Z-folding boom.'],
+    station: ['3D model of a Chip Mong Concrete stationary pump', 'Pumps concrete about <b>250–300 m</b> up, for high-rise buildings.']};
+  const label = on => { un.textContent = on ? 'Fold the boom' : 'Unfold the boom'; un.setAttribute('aria-pressed', on); };
+  const get = u => import(new URL(u, document.baseURI));
+  const start = () => busy ||= get('assets/pump3d.js' + v).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => get('assets/pump3d.js' + v + '&again=1'))).then(m => { api = m.mount(box, {base: 'assets/', models: {truck: 'assets/chip-mong-pump-truck.glb' + v, station: 'assets/chip-mong-stationary-pump.glb' + v}});
+    window.P3 = api; return api.show(model); }).then(() => p3.classList.add('live')).catch(e => { busy = null; p3.querySelector('canvas')?.remove(); console.warn('3D view not available', e); });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); start(); } }, {rootMargin: '500px'}).observe(p3);
+  p3.querySelectorAll('[data-m]').forEach(b => b.onclick = async () => { model = b.dataset.m; p3.querySelectorAll('[data-m]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    box.setAttribute('aria-label', words[model][0]); txt.innerHTML = words[model][1]; un.hidden = model !== 'truck'; label(false); await start(); api?.show(model).catch(() => {}); });
+  un.onclick = async () => { const on = un.getAttribute('aria-pressed') !== 'true'; label(on); await start(); api?.unfold(on); };
+  p3.querySelectorAll('[data-turn]').forEach(b => b.onclick = async () => { await start(); api?.turn(+b.dataset.turn); });
+  box.addEventListener('pointerdown', () => p3.classList.add('used'), {once: true}); }
 // truck tabs
 $$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.classList.toggle('on', x === b));
   $$('.spec').forEach(s => s.classList.toggle('on', s.id === 'tab-' + b.dataset.tab)); });
